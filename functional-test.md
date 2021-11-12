@@ -9,7 +9,9 @@
 
 [5. 출금](#5-출금)
 
-[6. 계좌 조회](#6-계좌-조회)
+[6. 입금 내역 조회](#6-입금-내역-조회)
+
+[7. 출금 내역 조회](#7-출금-내역-조회)
 
 ---
 ## 1. 회원가입
@@ -178,7 +180,7 @@ body에 계좌 번호, 출금할 금액, 적요를 입력
 <img src="https://user-images.githubusercontent.com/51621520/141494052-bf50d779-5b80-480c-b9e7-3f6a01469764.png" width=60% />
 
 
-## 6. 계좌 조회
+## 6. 입금 내역 조회
 1) 로그인
 body에 로그인 정보 입력
 
@@ -190,10 +192,63 @@ body에 로그인 정보 입력
 
 <img src="https://user-images.githubusercontent.com/51621520/141494667-09acbc93-d3e0-43b5-a010-c23715ba0a31.png" width=60% />
 
-query 파라미터로 계좌 번호(account_id), 페이지(page), 입/출금 종류(trans_type)을 입력. 입금의 경우 종류는 'in'으로 입력
+query 파라미터로 계좌 번호(account_id), 페이지(page), 입/출금 종류(trans_type)을 입력. 입금의 경우 종류는 'in'으로 입력.
+거래 날짜 필터링을 입력하지 않으면 3개월 전부터 오늘까지의 거래내역이 조회됨.
 
 <img src="https://user-images.githubusercontent.com/51621520/141494951-fa1f02c6-686a-404f-b7fb-119177c1645c.png" width=60% />
 
 
 3-1) 입금 내역 조회 성공
 
+<img src="https://user-images.githubusercontent.com/51621520/141506559-d0beaa93-29de-44aa-b8ca-574ad022c88f.png" width=60% />
+
+
+3-2) 입금 내역 조회 성공(거래일시 필터링)
+query 파라미터로 계좌 번호(account_id), 페이지(page), 입/출금 종류(trans_type(in)), 시작 일시(startDate), 종료 일시(endDate)를 입력.
+시작 일시와 종료 일시는 'YYYY-MM-DD' 형태로 입력.
+
+<img src="https://user-images.githubusercontent.com/51621520/141509071-fe4d3ce5-1445-489f-8d96-368c7dd3c36d.png" width=60% />
+
+<img src="https://user-images.githubusercontent.com/51621520/141509119-b0e32e0e-ef1d-4d28-950c-22e7a91c0ec4.png" width=60% />
+
+
+3-3) 입금 내역 조회 실패(계좌 번호 미입력)
+
+<img src="https://user-images.githubusercontent.com/51621520/141509384-4067bf23-c50e-4370-a615-fa0a1b5b050a.png" width=60% />
+
+
+## 7. 출금 내역 조회
+1) 로그인
+body에 로그인 정보 입력
+
+<img src="https://user-images.githubusercontent.com/51621520/141490738-71ff6cd2-b8e3-4df7-98ce-d9dd987ccd5b.png" width=60% />
+
+
+2) 출금 내역 조회
+로그인 때 받은 토큰을 헤더에 입력
+
+<img src="https://user-images.githubusercontent.com/51621520/141509738-fd9b5f9b-fc20-4415-8a4b-ef63b7768572.png" width=60% />
+
+query 파라미터로 계좌 번호(account_id), 페이지(page), 입/출금 종류(trans_type)을 입력. 출금의 경우 종류는 'out'으로 입력.
+거래 날짜 필터링을 입력하지 않으면 3개월 전부터 오늘까지의 거래내역이 조회됨.
+
+<img src="https://user-images.githubusercontent.com/51621520/141509925-dffa1146-27c0-4ebe-8bc3-552d2d7c49ae.png" width=60% />
+
+
+3-1) 출금 내역 조회 성공
+
+<img src="https://user-images.githubusercontent.com/51621520/141510210-eb9a275a-bae7-4add-bcfc-0d1c96611907.png" width=60% />
+
+
+3-2) 출금 내역 조회 성공(거래일시 필터링)
+query 파라미터로 계좌 번호(account_id), 페이지(page), 입/출금 종류(trans_type(out)), 시작 일시(startDate), 종료 일시(endDate)를 입력.
+시작 일시와 종료 일시는 'YYYY-MM-DD' 형태로 입력.
+
+<img src="https://user-images.githubusercontent.com/51621520/141510314-ccc0240f-10c6-4ad7-9b5b-eb89ce8cec50.png" width=60% />
+
+<img src="https://user-images.githubusercontent.com/51621520/141510387-c4961d75-c89d-4f8c-adfd-6e1713dfea0a.png" width=60% />
+
+
+3-3) 출금 내역 조회 실패(계좌 번호 미입력)
+
+<img src="https://user-images.githubusercontent.com/51621520/141510462-a85c0d15-49a1-4842-970e-c8b572a80b9b.png" width=60% />
